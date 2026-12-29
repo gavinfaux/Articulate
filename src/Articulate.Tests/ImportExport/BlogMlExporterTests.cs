@@ -259,7 +259,11 @@ namespace Articulate.Tests.ImportExport
             // records the publish. Later edits that aren't published only change the edited values.
             public void Publish(IContent content)
             {
+#if UMBRACO_19_OR_GREATER
+                var cultureImpacts = new CultureImpactFactory();
+#else
                 var cultureImpacts = new CultureImpactFactory(Mock.Of<IOptionsMonitor<ContentSettings>>(x => x.CurrentValue == new ContentSettings()));
+#endif
                 Assert.That(content.PublishCulture(cultureImpacts.ImpactInvariant(), DateTime.UtcNow, new PropertyEditorCollection(new DataEditorCollection(() => []))), Is.True);
                 content.Published = true;
                 content.PublishName = content.Name;
