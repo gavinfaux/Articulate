@@ -280,10 +280,10 @@ namespace Articulate.Tests.ImportExport
                     new XElement(BlogMl + "title", "Blog"),
                     new XElement(BlogMl + "authors", authors),
                     new XElement(BlogMl + "posts", posts)));
-                return ImportAsync(document);
+                return ImportAsync(document, exportDisqusXml);
             }
 
-            public Task<ImportResponseDto> ImportAsync(XDocument document)
+            public Task<ImportResponseDto> ImportAsync(XDocument document, bool exportDisqusXml = false)
             {
                 using var stream = new MemoryStream(Encoding.UTF8.GetBytes(document.ToString()));
                 _tempFiles.AddFile("import.xml", stream, true);
