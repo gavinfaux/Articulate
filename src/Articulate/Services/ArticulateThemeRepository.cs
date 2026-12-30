@@ -256,7 +256,7 @@ namespace Articulate.Services
 
                           ## Documentation
 
-                          - Theme Guide: https://github.com/Shazwazza/Articulate/wiki/Themes
+                          - Theme Guide: https://shazwazza.github.io/Articulate/themes/creating-a-theme/
                           """;
 
             var readmePath = Path.Combine(themeRoot, "README.md");

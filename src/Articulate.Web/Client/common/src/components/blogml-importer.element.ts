@@ -662,7 +662,14 @@ export default class BlogMlImporterElement extends UmbLitElement {
                       placeholder="Example to match: (@example.old)"></uui-input>
                     <div slot="description">
                       Regex statement used to match content in the blog post to be replaced by the match statement. See
-                      the Articulate Wiki Importing page for more information.
+                      the
+                      <a
+                        href="https://shazwazza.github.io/Articulate/guides/importing/#options"
+                        target="_blank"
+                        rel="noopener"
+                        >importing guide</a
+                      >
+                      for more information.
                     </div>
                   </uui-form-layout-item>
                   <uui-form-layout-item>

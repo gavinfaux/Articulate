@@ -159,7 +159,7 @@ namespace Articulate.ImportExport
                 if (totalComments > 0)
                 {
                     logger.LogWarning(
-                        "BlogML import contains {CommentCount} comment(s) across {PostCount} post(s), but Giscus is configured and no Disqus XML export was requested. Giscus has no import endpoint; these comments will not be migrated. See https://github.com/Shazwazza/Articulate/wiki/Comments#caveats for migration options.",
+                        "BlogML import contains {CommentCount} comment(s) across {PostCount} post(s), but Giscus is configured and no Disqus XML export was requested. Giscus has no import endpoint; these comments will not be migrated. See https://shazwazza.github.io/Articulate/guides/comments/#importing-comments for migration options.",
                         totalComments,
                         postsWithComments);
                 }

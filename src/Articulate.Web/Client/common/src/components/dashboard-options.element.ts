@@ -45,8 +45,8 @@ export default class DashboardOptionsElement extends UmbLitElement {
     return html`
       <uui-box headline="Articulate Options" headlinevariant="h2">
         <div slot="header-actions">
-          <uui-button look="default" compact href="https://github.com/Shazwazza/Articulate/wiki" label="Wiki">
-            <uui-icon name="icon-help-alt" label="Wiki"></uui-icon>
+          <uui-button look="default" compact href="https://shazwazza.github.io/Articulate/" label="Documentation">
+            <uui-icon name="icon-help-alt" label="Documentation"></uui-icon>
           </uui-button>
         </div>
         <div class="tools-grid">
