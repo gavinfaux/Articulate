@@ -8,7 +8,7 @@ Articulate settings live in two places:
 - `appsettings.json`, for settings that affect the whole site.
 - Properties on the Articulate blog root node in Umbraco.
 
-This page lists the settings most sites change.
+For what the main options do, see [Configuration](../configuration/).
 
 ## Appsettings keys
 
@@ -23,17 +23,30 @@ This page lists the settings most sites change.
 | `AllowUnsafeLocalExternalImageHostsInDevelopment` | Allow local and private hosts outside Production.                               | `false`                  |
 | `EnableMetaWeblog`                               | Turn on the supported, opt-in MetaWeblog and Open Live Writer desktop routes.    | `false` (restart after changing it) |
 
+`GenerateExcerpt` is set in code, not in `appsettings.json`. See [Configuration](../configuration/#generateexcerpt).
+
 See [Open Live Writer and MetaWeblog](../../guides/open-live-writer/) for setup and authentication details.
 
 ### `Articulate:Comments:Giscus`
 
-- `DataRepo`, `DataRepoId`, `DataCategory`, `DataCategoryId` - the four values Giscus needs, from [giscus.app](https://giscus.app).
-- `DataMapping` - how Giscus matches a post to a discussion (default `pathname`).
-- `DataStrict` - set to `1` to only show a discussion on the exact page it belongs to (default `0`). See [Strict matching](../../guides/comments/#strict-matching).
-- `DataTheme` - a Giscus theme name or stylesheet URL (default empty, which uses the Articulate theme's `giscus.css`).
-- `AllowedCorsOrigins` - origins allowed to load the theme stylesheet (default `https://giscus.app`). Change it only when you host Giscus yourself.
+| Key                    | Purpose                                                              | Default                        |
+| ---------------------- | -------------------------------------------------------------------- | ------------------------------ |
+| `DataRepo`             | GitHub repository, from [giscus.app](https://giscus.app). Required.  | empty                          |
+| `DataRepoId`           | Repository ID. Required.                                             | empty                          |
+| `DataCategory`         | Discussion category. Required.                                       | empty                          |
+| `DataCategoryId`       | Category ID. Required.                                               | empty                          |
+| `DataMapping`          | How Giscus matches a post to a discussion.                           | `pathname`                     |
+| `DataStrict`           | `1` turns on [strict matching](../../guides/comments/#strict-matching). | `0`                       |
+| `DataReactionsEnabled` | `1` shows reactions.                                                 | `1`                            |
+| `DataEmitMetadata`     | `1` sends discussion metadata to the page.                           | `0`                            |
+| `DataInputPosition`    | Comment box position, `top` or `bottom`.                             | `bottom`                       |
+| `DataTheme`            | A Giscus theme name or stylesheet URL.                               | empty (theme's `giscus.css`)   |
+| `DataLang`             | Interface language.                                                  | `en`                           |
+| `DataLoading`          | `lazy` loads comments when the reader scrolls near them.             | empty (loads with the page)    |
+| `ScriptSrc`            | Giscus script URL.                                                   | `https://giscus.app/client.js` |
+| `AllowedCorsOrigins`   | Origins allowed to load the theme stylesheet. Change it only when you host Giscus yourself. | `https://giscus.app` |
 
-See [Comments](../../guides/comments/) for the other options and the per-blog override.
+See [Comments](../../guides/comments/) for the per-blog override.
 
 ### `Articulate:ManagementApi:OpenIddict:Client`
 
@@ -58,18 +71,27 @@ These are properties on the Articulate content node in the Back Office. The defa
 | `categoriesUrlName` | `categories`  |
 | `tagsUrlName`       | `tags`        |
 | `searchUrlName`     | `search`      |
+| `categoriesPageName` | `Categories` |
+| `tagsPageName`      | `Tags`        |
+| `searchPageName`    | `Search results` |
 | `redirectArchive`   | on            |
+| `useDateFormatForUrl` | off         |
 | `extractFirstImage` | on            |
 
 ### All settings
 
+- `theme` - the selected theme. See [Installed themes](../../themes/installed-themes/).
+- `pageSize` - posts per page.
 - `categoriesUrlName`, `tagsUrlName`, `searchUrlName` - URL segments. Clear one to turn that route off.
+- `categoriesPageName`, `tagsPageName`, `searchPageName` - page titles for those pages.
+- `useDateFormatForUrl` - put the published date in post URLs, such as `/articles/2026/12/30/my-post/`.
 - `redirectArchive` - controls the archive and list duplicate page redirect (not the authors directory).
 - `extractFirstImage` - use the first image in a post as the post image.
 - `blogTitle`, `blogDescription` - the blog title and description (header and meta tags).
 - `blogLogo`, `blogBanner` - blog logo and banner images.
 - `customRssFeedUrl` - override URL for the blog RSS feed.
-- `googleAnalyticsId` - Google Analytics tracking ID.
+- `googleAnalyticsId` - Google Tag Manager container ID (`GTM-...`).
+- `googleAnalyticsName` - not used since Articulate 7. See [Upgrading](../../guides/upgrading/#google-analytics).
 - `disqusShortname` - Disqus short name for the comment integration.
 - `giscusRepo`, `giscusRepoId`, `giscusCategory`, `giscusCategoryId` - Giscus per-blog override. All four or none. See [Comments](../../guides/comments/).
 
@@ -83,7 +105,7 @@ These are properties on the Articulate content node in the Back Office. The defa
 | Markdown editor authentication                   | First-image extraction behavior            |
 | Absolute application URL and trusted media hosts | Blog title, description, logo and banner   |
 |                                                  | Custom RSS feed URL                        |
-|                                                  | Google Analytics tracking ID               |
+|                                                  | Google Tag Manager container ID            |
 |                                                  | Disqus short name                          |
 |                                                  | Giscus per-blog override                   |
 

@@ -60,22 +60,7 @@ pnpm run build
 
 ## Documentation Site
 
-The hosted docs live in `docs/` and are built with [Astro Starlight](https://starlight.astro.build/). `.github/workflows/docs.yml` publishes them to https://shazwazza.github.io/Articulate/ from `develop`; [BUILD.md](BUILD.md#docs-site-workflow) describes the workflow. `docs/` has its own `package.json` and `pnpm-lock.yaml`, separate from the Back Office client, and needs the same Node 24 and pnpm.
-
-From `docs`:
-
-```bash
-pnpm install
-pnpm run dev
-pnpm run build
-pnpm run preview
-```
-
-`pnpm run dev` serves the site at http://localhost:4321/Articulate/. `pnpm run build` type-checks, builds and fails on broken internal links, as CI does. Search only works in a built site, so use `pnpm run preview` after a build to try it.
-
-The files in `docs/src/content/docs/` are the latest docs (Articulate 8.x and 7.x). Archived versions live in `docs/src/content/docs/<version>/` with a sidebar in `docs/src/content/versions/<version>.json`, and show up in the version picker. Articulate 5.x for Umbraco 13 is the only archived version today, so fix mistakes there but don't add new features to it. Versions are listed in `docs/src/versions.ts`. See [`docs/README.md`](docs/README.md) for writing conventions, how to archive a new version and the brand assets.
-
-The site URL and base path come from `DOCS_SITE` and `DOCS_BASE` (defaulting to `https://shazwazza.github.io` and `/Articulate`), so a custom domain only needs those two values.
+The hosted docs live in `docs/` and are published to https://shazwazza.github.io/Articulate/ from `develop`. See [`docs/README.md`](docs/README.md) for running the site, writing pages and versions, and [BUILD.md](BUILD.md#docs-site-workflow) for the workflow.
 
 ## Compatibility
 
@@ -83,7 +68,7 @@ The site URL and base path come from `DOCS_SITE` and `DOCS_BASE` (defaulting to 
 
 Lane-specific code sits behind `#if UMBRACO_18_OR_GREATER` and `#if UMBRACO_19_OR_GREATER`; search for them to find every API difference. The checked-in API client is generated from v18 OpenAPI.
 
-v19 (Umbraco 19) uses the v18 code paths except for search and one migration. Umbraco 19 removes the Examine `ExternalIndex`, so `DefaultArticulateSearcher` queries the published-content index through the Examine search provider, keeping the Articulate 7 and 8 any-word, weighted-field ranking. `IArticulateSearcher` becomes `SearchAsync` without `indexName`. Both searchers rely on `ArticulatePostContentIndexer`, which `ArticulateComposer` registers for every search provider: it adds tags and categories to the searched text and ranks the excerpt above the body, so without it searches miss tag and category matches. Sites that use another search provider register the provider-neutral `UmbracoArticulateSearcher` with `builder.Services.AddUnique<IArticulateSearcher, UmbracoArticulateSearcher>()`, which replaces the default. `MoveArticulateImagePickerToSingleMediaPicker` moves the image picker onto Umbraco 19's single media picker. The net11 SDK packs static web assets as `build/Microsoft.AspNetCore.StaticWebAssets.targets`, which `src/Articulate.Web/build/Articulate.targets` imports.
+v19 (Umbraco 19) uses the v18 code paths except for search and one migration. Umbraco 19 removes the Examine `ExternalIndex`, so `IArticulateSearcher` has a different signature and there are two searchers; see [Search](https://shazwazza.github.io/Articulate/reference/configuration/#search) for how they behave. Both rely on `ArticulatePostContentIndexer`: without it, searches miss tags and categories. `MoveArticulateImagePickerToSingleMediaPicker` moves the image picker onto Umbraco 19's single media picker. The net11 SDK packs static web assets as `build/Microsoft.AspNetCore.StaticWebAssets.targets`, which `src/Articulate.Web/build/Articulate.targets` imports.
 
 See [BUILD.md's Client API generation section](BUILD.md#client-api-generation) for generation commands and the v17 schema comparison workflow.
 
@@ -96,14 +81,6 @@ Feature source lives in `src/Articulate.Web/Client/common/`. The `v17`, `v18` an
 ## Build And Pack
 
 See [BUILD.md](BUILD.md) for build parameters, lane boundaries, lock files, API generation, package smoke checks, and CI. Visual Studio client builds stay disabled by default; pass `--client true` when packaging or validating Back Office changes.
-
-## Theme API reference
-
-The [theme docs](https://shazwazza.github.io/Articulate/themes/creating-a-theme/) cover theme creation and layout. The repository owns the complete theme API contracts and helper implementations:
-
-- [`IMasterModel.cs`](src/Articulate/Models/IMasterModel.cs)
-- [`MasterModel.cs`](src/Articulate/Models/MasterModel.cs)
-- [`PublishedContentExtensions.cs`](src/Articulate/Models/PublishedContentExtensions.cs)
 
 ## Schema And Data
 

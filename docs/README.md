@@ -2,11 +2,11 @@
 
 The hosted documentation for Articulate, built with [Astro Starlight](https://starlight.astro.build/) and published to https://shazwazza.github.io/Articulate/.
 
-For running the site and how it's published, see [DEVELOP.md](../DEVELOP.md#documentation-site) and [BUILD.md](../BUILD.md#docs-site-workflow). This file covers writing, versions and the brand assets.
+This file covers running the site, writing pages, versions and the brand assets. See [BUILD.md](../BUILD.md#docs-site-workflow) for how it's published.
 
 ## Run it
 
-Needs Node 24 and pnpm (see `.node-version` and `packageManager` in `package.json`). From this folder:
+Needs Node 24 and pnpm (see `.node-version` and `packageManager` in `package.json`). The dependencies and lock file are separate from the Back Office client. From this folder:
 
 ```bash
 pnpm install
@@ -23,7 +23,7 @@ pnpm run preview   # serve the built site; search only works here
 docs/
   astro.config.mjs        Starlight config: sidebar, plugins, head tags, site and base
   src/versions.ts         Version labels (current and archived)
-  src/content/docs/       The latest docs (Articulate 8.x and 7.x)
+  src/content/docs/       The latest docs (Articulate 9.x, 8.x and 7.x)
     5.x/                  Archived Articulate 5.x docs (Umbraco 13)
   src/content/versions/   Sidebar for each archived version (5.x.json)
   src/components/         DictionaryHero, ThemeGallery and the PageTitle override
@@ -52,7 +52,7 @@ The pages in `src/content/docs/` are the latest docs and show as the current ver
 
 Articulate 5.x is the only archived version. It was written from the v5.2.2 code, not copied from the newer docs, so a page there only describes what 5.x does. Fix mistakes in it, but don't add features.
 
-To archive the current docs as a new version, for example when Articulate 9.x ships:
+To archive the current docs as a new version, for example when Articulate 7.x is no longer supported:
 
 1. Add the version to `archivedVersions` in `src/versions.ts` and set the new `currentVersion.label`.
 2. Run `pnpm run dev` or `pnpm run build` once. The plugin copies `src/content/docs/` to `src/content/docs/<slug>/`, the referenced images to `src/assets/images/<slug>/` and the sidebar to `src/content/versions/<slug>.json`.

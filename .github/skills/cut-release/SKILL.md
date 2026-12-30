@@ -34,8 +34,9 @@ Edit these files:
 - `version.json` - set `"version"` to the v17 version, e.g. `7.0.4`.
 - `version-v18.txt` - set it to the v18 version, e.g. `8.0.4`.
 - `version-v19.txt` - set it to the v19 version, e.g. `9.0.0`.
-- `README.md` - update both install lines under "Umbraco 17 and 18 (.NET 10)" with the new versions and floors, e.g. `- Umbraco 17.8.3 through 17.x: \`dotnet add package Articulate --version 7.0.4\``.
+- `README.md` - update the install lines under "Umbraco 17 and 18 (.NET 10)" and "Umbraco 19 (.NET 11)" with the new versions and floors, e.g. `- Umbraco 17.8.3 through 17.x: \`dotnet add package Articulate --version 7.0.4\``.
 - `umbraco-marketplace-readme.md` - if the Umbraco floors changed, update "Minimum requirements". This file is packed into the NuGet package as its README, so it has to be right in the release commit.
+- `docs/src/content/docs/getting-started/installation.mdx` - update the versions and floors in the paragraph below the compatibility table.
 
 Optionally check the computed versions with `nbgv get-version -v SemVer2` (expect `7.0.4` with no `-g<sha>` suffix once tagged), then:
 
@@ -60,7 +61,7 @@ gh run list -R Shazwazza/Articulate -w build.yml -L 3
 Create a **draft** release so Shannon can review it. Use the `shazwazza-voice` skill if it's available. Follow the shape of recent releases (`gh release view v7.0.3 -R Shazwazza/Articulate`):
 
 - Title `Articulate 7.0.4 and 8.0.4`.
-- One opening paragraph saying both packages are built from this tag and summarising the main fixes.
+- One opening paragraph saying all packages are built from this tag and summarising the main fixes.
 - A table with Package, Umbraco range and install command for each lane.
 - Grouped bullet sections with PR and issue links, a thanks line for contributors and reporters, and a "Full changelog" compare link.
 - List changes since the previous release only.
@@ -75,4 +76,4 @@ Tell Shannon the run link and draft release link. Shannon approves the `nuget` (
 
 ## 6. Follow up on develop
 
-The release commit isn't on `develop`, so open a PR against `develop` titled like `docs: update README install versions to 7.0.4 and 8.0.4` with the same `README.md` and `umbraco-marketplace-readme.md` changes.
+The release commit isn't on `develop`, so open a PR against `develop` titled like `docs: update README install versions to 7.0.4 and 8.0.4` with the same `README.md`, `umbraco-marketplace-readme.md` and `installation.mdx` changes.

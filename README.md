@@ -19,13 +19,17 @@ Choose the package line that matches your Umbraco installation.
 - Umbraco 17.7.2 through 17.x: `dotnet add package Articulate --version 7.0.3`
 - Umbraco 18.2.2 through 18.x: `dotnet add package Articulate --version 8.0.3`
 
+### Umbraco 19 (.NET 11)
+
+- Umbraco 19.0.0 through 19.x: `dotnet add package Articulate --version 9.0.0`
+
 ### Umbraco 13 (.NET 8, maintenance)
 
 Articulate 5.x remains available for existing Umbraco 13 sites. Umbraco 13 security support ended in December 2025 and reaches end of life in December 2026. See the [Umbraco lifecycle page](https://umbraco.com/products/knowledge-center/long-term-support-and-end-of-life/) for the current platform dates.
 
 ### Articulate 6.x (deprecated)
 
-Articulate 6.x supports Umbraco 16.5.1 through 16.x on .NET 9 and Umbraco 17.4.0 through 17.x on .NET 10. Articulate 7.0.0 supersedes it from Umbraco 17.7.1; current feature work is on Articulate 7.x and 8.x.
+Articulate 6.x supports Umbraco 16.5.1 through 16.x on .NET 9 and Umbraco 17.4.0 through 17.x on .NET 10. Articulate 7.0.0 supersedes it from Umbraco 17.7.1; current feature work is on Articulate 7.x, 8.x and 9.x.
 
 ## Features
 
@@ -40,11 +44,7 @@ Articulate 6.x supports Umbraco 16.5.1 through 16.x on .NET 9 and Umbraco 17.4.0
 - BlogML import/export and Disqus export
 - Customizable RSS feeds
 
-Articulate provides different authoring clients for different workflows. The Markdown editor is a responsive browser client for quick posts. It uses Umbraco's Back Office OAuth/PKCE sign-in and Management API, so it follows the site's current authentication flow, including 2FA where configured. Open Live Writer is a desktop client that uses the older MetaWeblog XML-RPC protocol and direct username/password validation; it does not use the Back Office OAuth/2FA flow. Keep `Articulate:EnableMetaWeblog` disabled unless an existing desktop workflow needs it.
-
-### Output caching
-
-The RSS feeds and tag pages are output cached only when the site turns on Umbraco's website output cache (`Umbraco:CMS:Website:OutputCache:Enabled`, Umbraco 17.4.0 and later). Articulate does not add output caching on its own, and does not cache when only Delivery API output caching is enabled. When website output caching is on, tag pages are cached for 60 seconds and RSS feeds for 300 seconds. Content changes do not clear these entries, so new, edited, or unpublished posts can take that long to take effect. Preview requests, signed-in users, `Cache-Control: no-store` responses, and sites using Umbraco Basic Auth are never cached.
+See [Creating a blog post](https://shazwazza.github.io/Articulate/getting-started/creating-a-blog-post/) to choose between the Back Office, the Markdown editor and Open Live Writer, and [Output caching](https://shazwazza.github.io/Articulate/reference/configuration/#output-caching) for how RSS feeds and tag pages are cached.
 
 ## Documentation
 

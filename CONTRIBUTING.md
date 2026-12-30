@@ -59,7 +59,7 @@ A few more things:
 - Use a [conventional commit](https://www.conventionalcommits.org/) style title, like the existing history: `fix(routing): ...`, `feat: ...`, `chore(deps): ...`, `docs: ...`.
 - Fill in the pull request template, including the commands you ran.
 - CI builds and tests every lane on every pull request.
-- Keep docs current. If your change affects something described in the README, DEVELOP.md, BUILD.md, `build/help.md` or the agent docs below, update them in the same pull request.
+- Keep docs current. If your change affects something described in the README, the hosted docs in `docs/`, DEVELOP.md, BUILD.md, `build/help.md` or the agent docs below, update them in the same pull request.
 
 ## AI agents
 

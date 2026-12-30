@@ -27,7 +27,7 @@ The workflow runs on pull requests targeting any branch when they are opened, up
 
 ### Docs site workflow
 
-`.github/workflows/docs.yml` is a separate workflow that builds and publishes the Starlight docs in `docs/`. See [DEVELOP.md](DEVELOP.md#documentation-site) for working on the docs locally.
+`.github/workflows/docs.yml` is a separate workflow that builds and publishes the Starlight docs in `docs/`. See [docs/README.md](docs/README.md) for working on the docs locally.
 
 - Pull requests that touch `docs/**` or the workflow itself get a build only. Pushes to `develop` that touch the same paths build and deploy. **Run workflow** republishes `develop` on demand.
 - The build job (Node 24, pnpm from `docs/package.json`) runs `pnpm run build`, which type-checks, builds the site and fails on broken internal links.

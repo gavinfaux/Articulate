@@ -19,5 +19,5 @@ dotnet run --file build/build.cs -- build --lane v19 --configuration Debug --tes
 - [ ] Back Office client checks pass for every lane, if the client changed (`build.cs client --lane v17`, `v18` and `v19`)
 - [ ] NuGet lock files regenerated, if package or project references changed
 - [ ] Tests added or updated for the changed behavior
-- [ ] Docs updated (README, DEVELOP.md, BUILD.md, `build/help.md`), if behavior or commands changed
+- [ ] Docs updated (README, `docs/`, DEVELOP.md, BUILD.md, `build/help.md`), if behavior or commands changed
 - [ ] Agent docs updated (`.github/copilot-instructions.md`, `.github/instructions/`, `.github/skills/`, `.github/github-app.yml`, `copilot-setup-steps.yml`), if build, test, CI, branching, versioning or release steps changed

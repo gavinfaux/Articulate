@@ -6,7 +6,7 @@
  * (maintained by the starlight-versions plugin). See docs/README.md.
  */
 export const currentVersion = {
-  label: '8.x and 7.x',
+  label: '9.x, 8.x and 7.x',
 } as const;
 
 export interface ArchivedVersion {

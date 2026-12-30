@@ -1,5 +1,5 @@
 ---
-applyTo: "**/*.md"
+applyTo: "**/*.md,**/*.mdx"
 ---
 
 # Docs and prose

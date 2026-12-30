@@ -1,11 +1,11 @@
 ---
 title: Upgrading Articulate
-description: Move from Articulate 5 on Umbraco 13 to Articulate 6, 7 or 8, and what changes for themes, editors and BlogML.
+description: Move from Articulate 5 to a current version, or from Articulate 7 or 8 to 9, and what changes for search, themes, editors and BlogML.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Use this page when upgrading from Articulate 5 on Umbraco 13 to Articulate 6, 7 or 8. It covers upgrade-specific changes, with more detail for sites with custom themes or editor settings.
+Use this page when upgrading from Articulate 5 on Umbraco 13 to a later version. It covers upgrade-specific changes, with more detail for sites with custom themes or editor settings. Already on Articulate 7 or 8? See [Upgrading to Articulate 9](#upgrading-to-articulate-9).
 
 For a short upgrade checklist, see the [last section](#quick-upgrade-checklist). For the package-to-Umbraco compatibility matrix and install commands, see [Installation](../../getting-started/installation/).
 
@@ -15,11 +15,21 @@ Articulate 5 and later starter content uses the `VAPOR` theme. Upgrades keep the
   MetaWeblog and Open Live Writer routes are disabled by default in current versions. The desktop integration uses direct username and password validation rather than the current Back Office OAuth and 2FA flow. If an existing site uses desktop publishing, set `Articulate:EnableMetaWeblog` to `true` and restart the application after upgrading.
 </Aside>
 
-## Big changes in 6, 7 and 8
+## Upgrading to Articulate 9
+
+Articulate 9 needs Umbraco 19 and .NET 11. The `appsettings.json` keys and blog properties are the same as in Articulate 7 and 8.
+
+- **Search page:** no changes needed. It now searches post excerpts too, and ignores `indexName` in the URL.
+- **Custom `IArticulateSearcher`:** `Search` is replaced by `SearchAsync(term, blogArchiveNodeId, pageSize, pageIndex)`, which returns the results and the total together.
+- **Another search provider:** if the site replaces Umbraco's Examine search provider, register `UmbracoArticulateSearcher`. See [Search](../../reference/configuration/#search).
+- **Image picker:** the `Articulate Image Picker` data type moves to Umbraco 19's single media picker. Themes don't need changes.
+- **TinyMCE:** stays in use while TinyMCE.Umbraco is installed. To move to TipTap, change the property editor UI of the `ArticulateRichText` data type.
+
+## Big changes since Articulate 5
 
 ### Package layout
 
-Articulate 6, 7 and 8 ship as the main `Articulate` package, with the Back Office extension and static assets included.
+Articulate 6 and later ship as the main `Articulate` package, with the Back Office extension and static assets included.
 
 ### Theme structure
 
@@ -53,7 +63,7 @@ On Umbraco 13, older Articulate 5 installs may need pending migrations run and t
 
 ### Custom theme upgrade checklist
 
-Older Articulate themes may need one or more of these changes when upgrading to Articulate 6, 7 or 8:
+Older Articulate themes may need one or more of these changes when upgrading to Articulate 6 or later:
 
 - Views and assets moved into the paths in [Theme file structure](../../themes/theme-file-structure/).
 - Legacy `Html` and `Url` helpers replaced with the current model extension methods.
@@ -61,6 +71,10 @@ Older Articulate themes may need one or more of these changes when upgrading to 
 - URL-bearing CSS values passed through the current safe CSS helpers.
 - `CommentsDisqus.cshtml` remains the comment partial. See [Comments](../comments/).
 - An `Authors.cshtml` view added, if the authors directory should be displayed.
+
+### Google Analytics
+
+Articulate 7 and later load `googleAnalyticsId` with the Google Tag Manager snippet, which takes a container ID (`GTM-...`). Articulate 6 and earlier used a Universal Analytics ID (`UA-...`) with `googleAnalyticsName`, which is no longer used.
 
 ### Authors directory
 
@@ -74,7 +88,7 @@ To keep TinyMCE, install the [TinyMCE.Umbraco](https://github.com/ProWorksCorpor
 
 If TinyMCE.Umbraco isn't installed before the upgrade, Articulate converts TinyMCE to TipTap using its default settings. Existing custom TipTap configuration is preserved. When TinyMCE stays installed, Umbraco uses its saved settings.
 
-The 7.0.0 and 8.0.0 migration also moves an `ArticulateRichText` data type that still has the Articulate 6.x default TipTap configuration to the fuller default (headings, code blocks, tables and more). It skips the update when TinyMCE.Umbraco is installed.
+Upgrading to Articulate 7 or later also moves an `ArticulateRichText` data type that still has the Articulate 6.x default TipTap configuration to the fuller default (headings, code blocks, tables and more). It skips the update when TinyMCE.Umbraco is installed.
 
 Articulate creates excerpts from saved post content. It removes HTML, shortens the text, and keeps it to about 200 characters.
 

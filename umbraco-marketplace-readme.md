@@ -26,6 +26,7 @@ Features include:
 
 ## Minimum requirements
 
+- Umbraco 19.0.0 through 19.x on .NET 11 - Articulate version 9.x
 - Umbraco 18.2.1 through 18.x - Articulate version 8.x
 - Umbraco 17.7.1 through 17.x - Articulate version 7.x
 - Umbraco 16.5.1–16.x on .NET 9 or Umbraco 17.4.0–17.x on .NET 10 - Articulate version 6.x (deprecated; Articulate 7.0.0 supersedes it from Umbraco 17.7.1)
@@ -37,6 +38,7 @@ Install the package line that matches your Umbraco installation:
 
 - Umbraco 17.7.1 through 17.x: `dotnet add package Articulate --version 7.*`
 - Umbraco 18.2.1 through 18.x: `dotnet add package Articulate --version 8.*`
+- Umbraco 19.0.0 through 19.x: `dotnet add package Articulate --version 9.*`
 
 See the [Installation guide](https://shazwazza.github.io/Articulate/getting-started/installation/) for the compatibility matrix and older versions.
 
@@ -44,7 +46,7 @@ See the [Installation guide](https://shazwazza.github.io/Articulate/getting-star
 
 Back up your site, database, and media before upgrading.
 
-On Umbraco 17 or 18, install [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) before first run to keep TinyMCE as your rich-text editor. Without it, Articulate converts the editor to TipTap using its default settings. Existing custom TipTap configuration is preserved.
+On Umbraco 17 or later, install [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) before first run to keep TinyMCE as your rich-text editor. Without it, Articulate converts the editor to TipTap using its default settings. Existing custom TipTap configuration is preserved.
 
 See [Installation](https://shazwazza.github.io/Articulate/getting-started/installation/) and [Upgrading Articulate](https://shazwazza.github.io/Articulate/guides/upgrading/) for version selection, editor migration, BlogML guidance, and post-upgrade checks.
 

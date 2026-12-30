@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: The appsettings.json options most Articulate sites change, plus caching, HTML sanitizing and RSS.
+description: The appsettings.json options most Articulate sites change, plus search, caching, HTML sanitizing, Markdown and RSS.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -69,6 +69,36 @@ Default: empty. Hosts Articulate may use for external image downloads during Blo
 
 Default: `false`. Permits explicitly allowed local and private hosts outside Production. It's ignored when `Umbraco:CMS:Runtime:Mode` is `Production`.
 
+## Search
+
+The search page matches posts that contain any of the search words. Exact phrases and title matches rank highest.
+
+| Umbraco   | Searches                                           | Index                                                          |
+| --------- | -------------------------------------------------- | -------------------------------------------------------------- |
+| 17 and 18 | Title, slug, body, tags and categories             | Examine `ExternalIndex`, or the index named in `?indexName=` (not the internal or members index) |
+| 19        | Title, slug, body, excerpt, tags and categories    | Umbraco's published content index. `indexName` is ignored.     |
+
+To replace search, implement and register an [`IArticulateSearcher`](https://github.com/Shazwazza/Articulate/blob/develop/src/Articulate/IArticulateSearcher.cs). Its method is `Search` on Umbraco 17 and 18, and `SearchAsync` on Umbraco 19.
+
+### Other search providers on Umbraco 19
+
+The default searcher needs Umbraco's Examine search provider and finds nothing without it. If the site uses another provider, register `UmbracoArticulateSearcher`:
+
+```csharp
+using Articulate;
+using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.DependencyInjection;
+using Umbraco.Extensions;
+
+public sealed class BlogSearchComposer : IComposer
+{
+    public void Compose(IUmbracoBuilder builder) =>
+        builder.Services.AddUnique<IArticulateSearcher, UmbracoArticulateSearcher>();
+}
+```
+
+It works with any provider, but every search word must match and the provider decides the ranking.
+
 ## Output caching
 
 Articulate caches its RSS feeds and its tag and category pages only when the site turns on Umbraco's website output cache (`Umbraco:CMS:Website:OutputCache:Enabled`, Umbraco 17.4.0 and later). Articulate doesn't add output caching on its own, and it doesn't cache when only Delivery API output caching is on.
@@ -84,6 +114,10 @@ Preview requests, signed-in users, `Cache-Control: no-store` responses and sites
 ## HTML sanitizing
 
 Articulate passes BlogML imports, MetaWeblog posts and Markdown output to Umbraco's `IHtmlSanitizer`. Umbraco's default implementation does nothing, so HTML isn't cleaned unless the site registers its own `IHtmlSanitizer`. Only import files and give publishing access to people you trust, or register a real sanitizer.
+
+## Custom Markdown output
+
+Articulate converts Markdown with [Markdig](https://github.com/xoofx/markdig) and its advanced extensions. To change the output, implement and register an [`IArticulateMarkdownConverter`](https://github.com/Shazwazza/Articulate/blob/develop/src/Articulate/Services/IArticulateMarkdownConverter.cs). The default converter calls `IHtmlSanitizer`, so a replacement has to do that itself.
 
 ## Custom RSS output
 

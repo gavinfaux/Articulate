@@ -75,4 +75,9 @@ A Razor Class Library can supply a reusable theme by registering `IArticulateThe
 
 Keep the key stable and distinctive, because existing blogs store it. Built-in theme names are reserved, and duplicate package keys are ignored.
 
-For a working Razor Class Library theme example, see the [sample theme README](https://github.com/Shazwazza/Articulate/blob/develop/src/Articulate.Theme.Sample/README.md) in the Articulate repository.
+The folder name must match the theme key:
+
+- Views: `App_Plugins/Articulate/Themes/{ThemeKey}/Views/`
+- Assets: `wwwroot/App_Plugins/Articulate/Themes/{ThemeKey}/assets/`
+
+For a working Razor Class Library theme, see the [sample theme source](https://github.com/Shazwazza/Articulate/tree/develop/src/Articulate.Theme.Sample) in the Articulate repository.

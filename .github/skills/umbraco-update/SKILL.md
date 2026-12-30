@@ -37,7 +37,7 @@ This refreshes all six `packages.<lane>.lock.json` files and builds v17.
 ## 4. Docs and examples
 
 - `docker/Dockerfile`: the example ranges in the `UMBRACO_CMS_VERSION` error message and comment.
-- `grep -rn "17\.<old>\|18\.<old>\|19\.<old>"` over the repo for anything else. Leave README.md and `umbraco-marketplace-readme.md` alone - they describe released packages and change at release time.
+- `grep -rn "17\.<old>\|18\.<old>\|19\.<old>"` over the repo for anything else. Leave README.md, `umbraco-marketplace-readme.md` and the docs site's `installation.mdx` alone - they describe released packages and change at release time.
 
 ## 5. Validate every lane
 
